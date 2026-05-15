@@ -1,13 +1,13 @@
 :root {
-  color-scheme: dark;
-  --bg: #0f172a;
-  --surface: #111827;
-  --surface-strong: #1f2937;
-  --text: #e2e8f0;
-  --muted: #94a3b8;
-  --accent: #38bdf8;
-  --accent-dark: #0ea5e9;
-  --success: #22c55e;
+  color-scheme: light;
+  --bg: #f4ebe6;
+  --surface: #fff8f4;
+  --surface-strong: #f1e4db;
+  --text: #3f2f2a;
+  --muted: #8e6d60;
+  --accent: #d88e76;
+  --accent-dark: #b66c55;
+  --success: #9aa76f;
 }
 
 * {
@@ -17,10 +17,19 @@
 body {
   margin: 0;
   font-family: Inter, system-ui, sans-serif;
-  background: radial-gradient(circle at top, rgba(56, 189, 248, 0.12), transparent 30%),
-    linear-gradient(180deg, #020617, #0a1223);
+  background: radial-gradient(circle at top left, rgba(248, 229, 222, 0.95), transparent 35%),
+    radial-gradient(circle at bottom right, rgba(222, 190, 177, 0.7), transparent 25%),
+    linear-gradient(180deg, var(--bg), #f7ede6);
   color: var(--text);
   min-height: 100vh;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.55) 0%, transparent 40%);
+  pointer-events: none;
 }
 
 button,
@@ -41,11 +50,12 @@ a {
 .auth-card,
 .hero-card {
   width: min(520px, 100%);
-  background: rgba(15, 23, 42, 0.95);
-  border: 1px solid rgba(148, 163, 184, 0.15);
-  border-radius: 24px;
-  padding: 32px;
-  box-shadow: 0 24px 80px rgba(15, 23, 42, 0.25);
+  background: rgba(255, 248, 244, 0.95);
+  border: 1px solid rgba(206, 170, 148, 0.32);
+  border-radius: 28px;
+  padding: 36px;
+  box-shadow: 0 24px 80px rgba(176, 135, 110, 0.16);
+  backdrop-filter: blur(8px);
 }
 
 .auth-card h1,
@@ -69,8 +79,8 @@ label {
 
 input {
   width: 100%;
-  border: 1px solid rgba(148, 163, 184, 0.2);
-  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid rgba(206, 170, 148, 0.35);
+  background: rgba(255, 248, 244, 0.9);
   color: var(--text);
   border-radius: 16px;
   padding: 14px 16px;
@@ -87,22 +97,24 @@ input {
   padding: 14px 20px;
   cursor: pointer;
   text-decoration: none;
-  transition: transform 0.18s ease, background-color 0.18s ease;
+  transition: transform 0.18s ease, filter 0.18s ease, box-shadow 0.18s ease;
 }
 
 .primary-button {
-  color: #0f172a;
+  color: #fff;
   background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+  box-shadow: 0 12px 28px rgba(182, 111, 86, 0.18);
 }
 
 .secondary-button {
   color: var(--text);
-  background: rgba(148, 163, 184, 0.12);
+  background: rgba(216, 142, 118, 0.14);
 }
 
 .primary-button:hover,
 .secondary-button:hover {
   transform: translateY(-1px);
+  filter: brightness(1.03);
 }
 
 .small-text {
@@ -116,8 +128,8 @@ input {
   justify-content: space-between;
   gap: 20px;
   padding: 24px 32px;
-  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
-  background: rgba(15, 23, 42, 0.94);
+  border-bottom: 1px solid rgba(206, 170, 148, 0.24);
+  background: rgba(255, 248, 244, 0.92);
 }
 
 .gallery-page {
@@ -131,8 +143,8 @@ input {
 }
 
 .card {
-  background: rgba(15, 23, 42, 0.9);
-  border: 1px solid rgba(148, 163, 184, 0.14);
+  background: rgba(255, 248, 244, 0.95);
+  border: 1px solid rgba(206, 170, 148, 0.28);
   border-radius: 24px;
   overflow: hidden;
   display: flex;
@@ -172,7 +184,7 @@ input {
   inset: 0;
   display: grid;
   place-items: center;
-  background: rgba(0, 0, 0, 0.72);
+  background: rgba(222, 190, 177, 0.85);
   padding: 24px;
 }
 
@@ -182,10 +194,11 @@ input {
 
 .modal-content {
   width: min(800px, 100%);
-  background: var(--surface);
+  background: rgba(255, 248, 244, 0.98);
   border-radius: 28px;
   padding: 24px;
   position: relative;
+  box-shadow: 0 20px 60px rgba(171, 122, 99, 0.14);
 }
 
 .close-button {
@@ -193,7 +206,7 @@ input {
   top: 16px;
   right: 16px;
   border: none;
-  background: rgba(148, 163, 184, 0.12);
+  background: rgba(206, 170, 148, 0.18);
   color: var(--text);
   width: 44px;
   height: 44px;
